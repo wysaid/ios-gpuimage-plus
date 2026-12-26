@@ -429,11 +429,12 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 - (void)undoBtnClicked:(id)sender {
     if (_deformWrapper == nil) return;
     [self restoreSliderEnded:_restoreSlider];
-    [_restoreSlider setValue:0 animated:NO];
+    __block BOOL changed = NO;
 
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
-        if ([_deformWrapper undo]) {
+        changed = [_deformWrapper undo];
+        if (changed) {
             _imageHandler->revertToKeptResult();
             _imageHandler->processingFilters();
         } else {
@@ -443,17 +444,19 @@ typedef NS_ENUM(NSInteger, DeformMode) {
         }
     }];
 
+    if (changed) [_restoreSlider setValue:0 animated:NO];
     [self renderImage];
 }
 
 - (void)redoBtnClicked:(id)sender {
     if (_deformWrapper == nil) return;
     [self restoreSliderEnded:_restoreSlider];
-    [_restoreSlider setValue:0 animated:NO];
+    __block BOOL changed = NO;
 
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
-        if ([_deformWrapper redo]) {
+        changed = [_deformWrapper redo];
+        if (changed) {
             _imageHandler->revertToKeptResult();
             _imageHandler->processingFilters();
         } else {
@@ -463,6 +466,7 @@ typedef NS_ENUM(NSInteger, DeformMode) {
         }
     }];
 
+    if (changed) [_restoreSlider setValue:0 animated:NO];
     [self renderImage];
 }
 
@@ -521,11 +525,11 @@ typedef NS_ENUM(NSInteger, DeformMode) {
             h = (int)(h / s);
             image = [self scaleImage:image toSize:CGSizeMake(w, h)];
         }
-
-        [self setImage:image];
     }
 
-    [picker dismissViewControllerAnimated:YES completion:nil];
+    [picker dismissViewControllerAnimated:YES completion:^{
+        [self setImage:image];
+    }];
 }
 
 - (UIImage*)scaleImage:(UIImage*)image toSize:(CGSize)size {
