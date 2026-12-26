@@ -40,6 +40,14 @@
     NSLog(@"flash screen loaded!");
     cgeSetLoadImageCallback(loadImageCallback, loadImageOKCallback, nil);
 
+    // Only the source-built demo links this controller. The legacy binary-based demo remains unchanged.
+    if (NSClassFromString(@"ImageDeformViewController") != Nil) {
+        UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+        [button setTitle:@"Image Deform Demo" forState:UIControlStateNormal];
+        [button addTarget:self action:@selector(openImageDeformDemo) forControlEvents:UIControlEventTouchUpInside];
+        [_scrollView addSubview:button];
+    }
+
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         [UIView performWithoutAnimation:^{
             
@@ -63,10 +71,20 @@
                 [view.layer setShadowOpacity:1.0];
                 ++index;
             }
+            _scrollView.contentSize = CGSizeMake(rt.size.width, MAX(rt.size.height, 100 + index * (buttonHeight + 25)));
         }];
     });
 
 }
 
+
+- (void)openImageDeformDemo
+{
+    Class controllerClass = NSClassFromString(@"ImageDeformViewController");
+    if (!controllerClass) return;
+    UIViewController *controller = [[controllerClass alloc] init];
+    controller.modalPresentationStyle = UIModalPresentationFullScreen;
+    [self presentViewController:controller animated:YES completion:nil];
+}
 
 @end

@@ -14,6 +14,7 @@
 		D33BBD551B940FFD00B1E285 /* test.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D33BBD541B940FFD00B1E285 /* test.jpg */; };
 		D33BBD571B942EB900B1E285 /* MainViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D33BBD561B942EB900B1E285 /* MainViewController.m */; };
 		D33BBD5D1B943AE800B1E285 /* CameraDemoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D33BBD5C1B943AE800B1E285 /* CameraDemoViewController.m */; };
+		60CE802802334358A0424382 /* ImageDeformViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = ED2A8FA19C3C46B0A8744EB6 /* ImageDeformViewController.mm */; };
 		D33BBD601B943B1400B1E285 /* PlayerDemoController.m in Sources */ = {isa = PBXBuildFile; fileRef = D33BBD5F1B943B1400B1E285 /* PlayerDemoController.m */; };
 		D36839871BFDC0A20037CC4A /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = D36839851BFDC0A20037CC4A /* libc++.tbd */; };
 		D3AC46D91BCE5D5A00A3B565 /* 1.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = D3AC46D81BCE5D5A00A3B565 /* 1.mp4 */; };
@@ -37,6 +38,7 @@
 		DB7B5D6A1D4F770300D980B3 /* wildbird.png in Resources */ = {isa = PBXBuildFile; fileRef = DB7B5D641D4F770300D980B3 /* wildbird.png */; };
 		DB7EAD7D1C32B47700F662FE /* GifDemoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DB7EAD7C1C32B47700F662FE /* GifDemoViewController.m */; };
 		DB7EAD7F1C32B4D400F662FE /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB7EAD7E1C32B4D400F662FE /* ImageIO.framework */; };
+		1FB960CE42C74DB0AB52ACD1 /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 12D391C5F25B41EAAED9771A /* Photos.framework */; };
 		DB7EAD811C32B4FE00F662FE /* gitTest0.gif in Resources */ = {isa = PBXBuildFile; fileRef = DB7EAD801C32B4FE00F662FE /* gitTest0.gif */; };
 		DBA877A71D508CBD0006D6A9 /* libfilterLib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DBA877A61D508CB70006D6A9 /* libfilterLib.a */; };
 /* End PBXBuildFile section */
@@ -68,7 +70,9 @@
 		D33BBD561B942EB900B1E285 /* MainViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainViewController.m; sourceTree = "<group>"; };
 		D33BBD581B942ED800B1E285 /* MainViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
 		D33BBD5B1B943AE800B1E285 /* CameraDemoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CameraDemoViewController.h; sourceTree = "<group>"; };
+		DD466AC2606D4875AE6DC0F1 /* ImageDeformViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ImageDeformViewController.h; sourceTree = "<group>"; };
 		D33BBD5C1B943AE800B1E285 /* CameraDemoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CameraDemoViewController.m; sourceTree = "<group>"; };
+		ED2A8FA19C3C46B0A8744EB6 /* ImageDeformViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ImageDeformViewController.mm; sourceTree = "<group>"; };
 		D33BBD5E1B943B1400B1E285 /* PlayerDemoController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlayerDemoController.h; sourceTree = "<group>"; };
 		D33BBD5F1B943B1400B1E285 /* PlayerDemoController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlayerDemoController.m; sourceTree = "<group>"; };
 		D36839851BFDC0A20037CC4A /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
@@ -100,6 +104,7 @@
 		DB7EAD7B1C32B47700F662FE /* GifDemoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GifDemoViewController.h; sourceTree = "<group>"; };
 		DB7EAD7C1C32B47700F662FE /* GifDemoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GifDemoViewController.m; sourceTree = "<group>"; };
 		DB7EAD7E1C32B4D400F662FE /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		12D391C5F25B41EAAED9771A /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = System/Library/Frameworks/Photos.framework; sourceTree = SDKROOT; };
 		DB7EAD801C32B4FE00F662FE /* gitTest0.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = gitTest0.gif; sourceTree = "<group>"; };
 		DBA877A11D508CB70006D6A9 /* filterLib.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = filterLib.xcodeproj; path = ../library/filterLib.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -112,6 +117,7 @@
 				3DED06001EEE749800DBFCAD /* libcge.a in Frameworks */,
 				DBA877A71D508CBD0006D6A9 /* libfilterLib.a in Frameworks */,
 				DB7EAD7F1C32B4D400F662FE /* ImageIO.framework in Frameworks */,
+				1FB960CE42C74DB0AB52ACD1 /* Photos.framework in Frameworks */,
 				D36839871BFDC0A20037CC4A /* libc++.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -167,6 +173,7 @@
 				D36839851BFDC0A20037CC4A /* libc++.tbd */,
 				D36839861BFDC0A20037CC4A /* libstdc++.6.0.9.tbd */,
 				DB7EAD7E1C32B4D400F662FE /* ImageIO.framework */,
+				12D391C5F25B41EAAED9771A /* Photos.framework */,
 				DB4342141B4FCC8A00ED886F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -189,7 +196,9 @@
 				DB43421D1B4FCC8A00ED886F /* FilterDemoViewController.h */,
 				DB43421E1B4FCC8A00ED886F /* FilterDemoViewController.m */,
 				D33BBD5B1B943AE800B1E285 /* CameraDemoViewController.h */,
+				DD466AC2606D4875AE6DC0F1 /* ImageDeformViewController.h */,
 				D33BBD5C1B943AE800B1E285 /* CameraDemoViewController.m */,
+				ED2A8FA19C3C46B0A8744EB6 /* ImageDeformViewController.mm */,
 				D33BBD5E1B943B1400B1E285 /* PlayerDemoController.h */,
 				D33BBD5F1B943B1400B1E285 /* PlayerDemoController.m */,
 				DB7EAD7B1C32B47700F662FE /* GifDemoViewController.h */,
@@ -347,6 +356,7 @@
 				DB4342191B4FCC8A00ED886F /* main.m in Sources */,
 				D33BBD571B942EB900B1E285 /* MainViewController.m in Sources */,
 				D33BBD5D1B943AE800B1E285 /* CameraDemoViewController.m in Sources */,
+				60CE802802334358A0424382 /* ImageDeformViewController.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

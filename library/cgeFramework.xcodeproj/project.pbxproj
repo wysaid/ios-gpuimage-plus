@@ -56,7 +56,9 @@
 		3DBBBA161EB3445900116D0D /* cgeCameraDevice.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DBBB9FE1EB3445900116D0D /* cgeCameraDevice.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3DBBBA171EB3445900116D0D /* cgeCameraDevice.m in Sources */ = {isa = PBXBuildFile; fileRef = 3DBBB9FF1EB3445900116D0D /* cgeCameraDevice.m */; };
 		3DBBBA181EB3445900116D0D /* cgeCameraFrameRecorder.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DBBBA001EB3445900116D0D /* cgeCameraFrameRecorder.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		961DA33CAF654B0CBE5DDD39 /* cgeDeformFilterWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = 6EBFD6A220884F5BBBB0B6EC /* cgeDeformFilterWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3DBBBA191EB3445900116D0D /* cgeCameraFrameRecorder.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3DBBBA011EB3445900116D0D /* cgeCameraFrameRecorder.mm */; };
+		970E92BC4D94468A93824F7D /* cgeDeformFilterWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F712383AA4942EE912C1CBE /* cgeDeformFilterWrapper.mm */; };
 		3DBBBA1A1EB3445900116D0D /* cgeDynamicImageViewHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DBBBA021EB3445900116D0D /* cgeDynamicImageViewHandler.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3DBBBA1B1EB3445900116D0D /* cgeDynamicImageViewHandler.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3DBBBA031EB3445900116D0D /* cgeDynamicImageViewHandler.mm */; };
 		3DBBBA1C1EB3445900116D0D /* cgeFrameRecorder.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DBBBA041EB3445900116D0D /* cgeFrameRecorder.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -224,7 +226,9 @@
 		3DBBB9FE1EB3445900116D0D /* cgeCameraDevice.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeCameraDevice.h; path = cge/interfaces/cgeCameraDevice.h; sourceTree = SOURCE_ROOT; };
 		3DBBB9FF1EB3445900116D0D /* cgeCameraDevice.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = cgeCameraDevice.m; path = cge/interfaces/cgeCameraDevice.m; sourceTree = SOURCE_ROOT; };
 		3DBBBA001EB3445900116D0D /* cgeCameraFrameRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeCameraFrameRecorder.h; path = cge/interfaces/cgeCameraFrameRecorder.h; sourceTree = SOURCE_ROOT; };
+		6EBFD6A220884F5BBBB0B6EC /* cgeDeformFilterWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeDeformFilterWrapper.h; path = cge/interfaces/cgeDeformFilterWrapper.h; sourceTree = SOURCE_ROOT; };
 		3DBBBA011EB3445900116D0D /* cgeCameraFrameRecorder.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = cgeCameraFrameRecorder.mm; path = cge/interfaces/cgeCameraFrameRecorder.mm; sourceTree = SOURCE_ROOT; };
+		1F712383AA4942EE912C1CBE /* cgeDeformFilterWrapper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = cgeDeformFilterWrapper.mm; path = cge/interfaces/cgeDeformFilterWrapper.mm; sourceTree = SOURCE_ROOT; };
 		3DBBBA021EB3445900116D0D /* cgeDynamicImageViewHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeDynamicImageViewHandler.h; path = cge/interfaces/cgeDynamicImageViewHandler.h; sourceTree = SOURCE_ROOT; };
 		3DBBBA031EB3445900116D0D /* cgeDynamicImageViewHandler.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = cgeDynamicImageViewHandler.mm; path = cge/interfaces/cgeDynamicImageViewHandler.mm; sourceTree = SOURCE_ROOT; };
 		3DBBBA041EB3445900116D0D /* cgeFrameRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeFrameRecorder.h; path = cge/interfaces/cgeFrameRecorder.h; sourceTree = SOURCE_ROOT; };
@@ -423,7 +427,9 @@
 				3DBBB9FE1EB3445900116D0D /* cgeCameraDevice.h */,
 				3DBBB9FF1EB3445900116D0D /* cgeCameraDevice.m */,
 				3DBBBA001EB3445900116D0D /* cgeCameraFrameRecorder.h */,
+				6EBFD6A220884F5BBBB0B6EC /* cgeDeformFilterWrapper.h */,
 				3DBBBA011EB3445900116D0D /* cgeCameraFrameRecorder.mm */,
+				1F712383AA4942EE912C1CBE /* cgeDeformFilterWrapper.mm */,
 				3DBBBA021EB3445900116D0D /* cgeDynamicImageViewHandler.h */,
 				3DBBBA031EB3445900116D0D /* cgeDynamicImageViewHandler.mm */,
 				3DBBBA041EB3445900116D0D /* cgeFrameRecorder.h */,
@@ -768,6 +774,7 @@
 				3DBBBA161EB3445900116D0D /* cgeCameraDevice.h in Headers */,
 				3DBBBA281EB3445900116D0D /* cgeVideoPlayerViewHandler.h in Headers */,
 				3DBBBA181EB3445900116D0D /* cgeCameraFrameRecorder.h in Headers */,
+				961DA33CAF654B0CBE5DDD39 /* cgeDeformFilterWrapper.h in Headers */,
 				3DBBBA1A1EB3445900116D0D /* cgeDynamicImageViewHandler.h in Headers */,
 				DB0405A01D2BA50C004F481C /* cgeLookupFilter.h in Headers */,
 				3DA897AF1E7945FA0076561F /* cgeMotionFlowFilter.h in Headers */,
@@ -908,6 +915,7 @@
 				D3107C561BFCA368003D8060 /* cgeMonochromeAdjust.cpp in Sources */,
 				D3107B391BFCA25D003D8060 /* cgeImageViewHandler.mm in Sources */,
 				3DBBBA191EB3445900116D0D /* cgeCameraFrameRecorder.mm in Sources */,
+				970E92BC4D94468A93824F7D /* cgeDeformFilterWrapper.mm in Sources */,
 				D3107C5A1BFCA368003D8060 /* cgeMultipleEffectsCommon.cpp in Sources */,
 				D3107C361BFCA368003D8060 /* cgeAdvancedEffects.cpp in Sources */,
 				3D1904A51FDBF5CD00A69B36 /* cgeZoomBlurAdjust.cpp in Sources */,

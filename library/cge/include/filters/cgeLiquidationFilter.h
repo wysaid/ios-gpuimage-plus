@@ -72,6 +72,7 @@ namespace CGE
 		GLuint m_meshVBO, m_meshIndexVBO, m_textureVBO;
 		CGESizei m_meshSize;
 		std::vector<Vec2f> m_mesh;
+		std::vector<Vec2f> m_restoreBaseline;
 		std::vector<std::vector<Vec2f> > m_vecMeshes;
 		int m_meshIndexSize;
 		bool m_doingRestore;

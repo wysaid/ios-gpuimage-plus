@@ -19,6 +19,7 @@
 		D3107A231BFC9D43003D8060 /* cgeDynamicFilters.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D3107A211BFC9D43003D8060 /* cgeDynamicFilters.cpp */; };
 		D3107A241BFC9D43003D8060 /* cgeDynamicWaveFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D3107A221BFC9D43003D8060 /* cgeDynamicWaveFilter.cpp */; };
 		D34CD3941BD4EB0500154CEE /* cgeCameraFrameRecorder.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */; };
+		902C0A96492C4A6590192A1C /* cgeDeformFilterWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */; };
 		D34CD3951BD4EB0500154CEE /* cgeFrameRenderer.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD33C1BD4EB0500154CEE /* cgeFrameRenderer.mm */; };
 		D34CD3971BD4EB0500154CEE /* cgeImageHandlerIOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3401BD4EB0500154CEE /* cgeImageHandlerIOS.mm */; };
 		D34CD3981BD4EB0500154CEE /* cgeProcessingContext.m in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3421BD4EB0500154CEE /* cgeProcessingContext.m */; };
@@ -177,7 +178,9 @@
 		D34CD3341BD4EB0500154CEE /* cgeVignetteAdjust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeVignetteAdjust.h; path = include/filters/cgeVignetteAdjust.h; sourceTree = "<group>"; };
 		D34CD3351BD4EB0500154CEE /* cgeWhiteBalanceAdjust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeWhiteBalanceAdjust.h; path = include/filters/cgeWhiteBalanceAdjust.h; sourceTree = "<group>"; };
 		D34CD3391BD4EB0500154CEE /* cgeCameraFrameRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeCameraFrameRecorder.h; sourceTree = "<group>"; };
+		A75EAB20FB83472291A85EBB /* cgeDeformFilterWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeDeformFilterWrapper.h; sourceTree = "<group>"; };
 		D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeCameraFrameRecorder.mm; sourceTree = "<group>"; };
+		2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeDeformFilterWrapper.mm; sourceTree = "<group>"; };
 		D34CD33B1BD4EB0500154CEE /* cgeFrameRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeFrameRenderer.h; sourceTree = "<group>"; };
 		D34CD33C1BD4EB0500154CEE /* cgeFrameRenderer.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeFrameRenderer.mm; sourceTree = "<group>"; };
 		D34CD33F1BD4EB0500154CEE /* cgeImageHandlerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeImageHandlerIOS.h; sourceTree = "<group>"; };
@@ -528,7 +531,9 @@
 				3D88CC901E96483800889D6B /* cgeAnimationParser.h */,
 				3D88CC911E96483800889D6B /* cgeAnimationParser.mm */,
 				D34CD3391BD4EB0500154CEE /* cgeCameraFrameRecorder.h */,
+				A75EAB20FB83472291A85EBB /* cgeDeformFilterWrapper.h */,
 				D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */,
+				2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */,
 				DB35AE8A1C313CE000ADBD03 /* cgeDynamicImageViewHandler.h */,
 				DB35AE8B1C313CE000ADBD03 /* cgeDynamicImageViewHandler.mm */,
 				D3E961E71C0D94FE00FEB577 /* cgeFrameRecorder.h */,
@@ -707,6 +712,7 @@
 				D3107A061BFC534D003D8060 /* cgeImageViewHandler.mm in Sources */,
 				3D88CC7C1E96453F00889D6B /* cgeMotionFlowFilter.cpp in Sources */,
 				D34CD3941BD4EB0500154CEE /* cgeCameraFrameRecorder.mm in Sources */,
+				902C0A96492C4A6590192A1C /* cgeDeformFilterWrapper.mm in Sources */,
 				D34CD3BE1BD4EB0500154CEE /* cgeHalftoneFilter.cpp in Sources */,
 				D34CD3A91BD4EB0500154CEE /* cgeTextureUtils.cpp in Sources */,
 				D34CD3B21BD4EB0500154CEE /* cgeCrosshatchFilter.cpp in Sources */,
