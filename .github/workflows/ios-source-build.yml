@@ -1,0 +1,16 @@
+name: iOS source build
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build source framework and static simulator demo
+        run: bash scripts/check-ios-simulator-build.sh
