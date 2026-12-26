@@ -49,6 +49,7 @@ typedef NS_ENUM(NSInteger, DeformMode) {
     BOOL _isMoving;
     BOOL _hasMotion;
     BOOL _showMesh;
+    BOOL _restoreSliderPending;
 }
 
 @property (nonatomic, strong) GLKView* glkView;
@@ -105,6 +106,8 @@ typedef NS_ENUM(NSInteger, DeformMode) {
     _restoreSlider.maximumValue = 1.0f;
     _restoreSlider.value = 0.0f;
     [_restoreSlider addTarget:self action:@selector(restoreSliderChanged:) forControlEvents:UIControlEventValueChanged];
+    [_restoreSlider addTarget:self action:@selector(restoreSliderEnded:)
+             forControlEvents:UIControlEventTouchUpInside | UIControlEventTouchUpOutside | UIControlEventTouchCancel];
     [self.view addSubview:_restoreSlider];
 
     // GLKView for rendering
@@ -153,41 +156,26 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 }
 
 - (void)setImage:(UIImage*)image {
-    if (image == nil) return;
+    if (!image.CGImage || image.size.width <= 0 || image.size.height <= 0) {
+        [self showToast:@"Unable to load image"];
+        return;
+    }
 
-    _currentImage = image;
-    _imageSize = image.size;
-
+    __block BOOL replaced = NO;
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
-
-        // Invalidate the borrowed pointer before the owning handler destroys the filter.
-        if (_deformWrapper != nil) {
-            [_deformWrapper releaseWithDeleteNativeFilter:NO];
-            _deformWrapper = nil;
-        }
-        // Clean up existing handler
-        if (_imageHandler != nullptr) {
-            delete _imageHandler;
-            _imageHandler = nullptr;
-        }
-
-
-        // Create new handler
-        _imageHandler = new CGE::CGEImageHandlerIOS();
-        if (!_imageHandler->initWithUIImage(image, true, true)) {
-            delete _imageHandler;
-            _imageHandler = nullptr;
-            NSLog(@"Failed to initialize image handler");
+        CGEImageHandlerIOS* replacement = new CGEImageHandlerIOS();
+        if (!replacement->initWithUIImage(image, true, true)) {
+            delete replacement;
             return;
         }
-
-        CGE::TextureDrawer* drawer = _imageHandler->getResultDrawer();
-        if (drawer != nullptr) {
-            drawer->setFlipScale(1.0f, -1.0f);
+        TextureDrawer* drawer = replacement->getResultDrawer();
+        if (!drawer) {
+            delete replacement;
+            return;
         }
+        drawer->setFlipScale(1.0f, -1.0f);
 
-        // Create deform wrapper with scaled size
         int w = (int)image.size.width;
         int h = (int)image.size.height;
         float scaling = MIN(kMaxProcessingDimension / w, kMaxProcessingDimension / h);
@@ -195,19 +183,32 @@ typedef NS_ENUM(NSInteger, DeformMode) {
             w = (int)(w * scaling);
             h = (int)(h * scaling);
         }
-
-        _deformWrapper = [CGEDeformFilterWrapper createWithWidth:w height:h stride:10.0f];
-        if (_deformWrapper) {
-            [_deformWrapper setUndoSteps:kDefaultUndoSteps];
-            [_deformWrapper pushDeformStep];
-
-            // Add filter to handler
-            // Handler now owns the native filter; wrapper is borrowed until invalidated.
-            _imageHandler->addImageFilter((CGE::CGEImageFilterInterface*)[_deformWrapper nativeAddress]);
-            _imageHandler->processingFilters();
+        CGEDeformFilterWrapper* wrapper = [CGEDeformFilterWrapper createWithWidth:w height:h stride:10.0f];
+        if (!wrapper) {
+            delete replacement;
+            return;
         }
-    }];
+        [wrapper setUndoSteps:kDefaultUndoSteps];
+        [wrapper pushDeformStep];
+        [wrapper showMesh:_showMesh];
+        replacement->addImageFilter((CGEImageFilterInterface*)[wrapper nativeAddress]);
+        replacement->processingFilters();
 
+        // Only invalidate the currently displayed filter once its replacement is ready.
+        [_deformWrapper releaseWithDeleteNativeFilter:NO];
+        delete _imageHandler;
+        _deformWrapper = wrapper;
+        _imageHandler = replacement;
+        replaced = YES;
+    }];
+    if (!replaced) {
+        [self showToast:@"Unable to load image"];
+        return;
+    }
+    _currentImage = image;
+    _imageSize = image.size;
+    _restoreSliderPending = NO;
+    [_restoreSlider setValue:0 animated:NO];
     [self updateViewArea];
     [self renderImage];
 }
@@ -248,12 +249,12 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 
 - (CGPoint)convertTouchPointToImageCoordinates:(CGPoint)touchPoint {
     float scale = [UIScreen mainScreen].scale;
-    float viewWidth = _glkView.frame.size.width * scale;
     float viewHeight = _glkView.frame.size.height * scale;
 
-    // Convert to OpenGL coordinates (flip Y)
+    // The result drawer flips Y, so texture coordinates increase top-to-bottom.
     float x = touchPoint.x * scale - _viewArea.origin.x;
-    float y = (viewHeight - touchPoint.y * scale) - _viewArea.origin.y;
+    float topInset = viewHeight - CGRectGetMaxY(_viewArea);
+    float y = touchPoint.y * scale - topInset;
 
     return CGPointMake(x, y);
 }
@@ -274,7 +275,7 @@ typedef NS_ENUM(NSInteger, DeformMode) {
             _isMoving = YES;
             _lastTouchPoint = imagePoint;
             _hasMotion = NO;
-            // Always push a deform step at the start of a new gesture for undo functionality
+            [self restoreSliderEnded:_restoreSlider];
             break;
 
         case UIGestureRecognizerStateChanged: {
@@ -342,7 +343,18 @@ typedef NS_ENUM(NSInteger, DeformMode) {
         _imageHandler->processingFilters();
     }];
 
+    _restoreSliderPending = YES;
     [self renderImage];
+    // Accessibility and other non-tracking changes have no later touch-up event.
+    if (!slider.tracking) [self restoreSliderEnded:slider];
+}
+
+- (void)restoreSliderEnded:(UISlider*)slider {
+    if (!_restoreSliderPending || _deformWrapper == nil) return;
+    [_sharedContext syncProcessingQueue:^{
+        [_deformWrapper pushDeformStep];
+    }];
+    _restoreSliderPending = NO;
 }
 
 - (void)galleryBtnClicked:(id)sender {
@@ -383,10 +395,13 @@ typedef NS_ENUM(NSInteger, DeformMode) {
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
         [_deformWrapper restore];
+        [_deformWrapper pushDeformStep];
         _imageHandler->revertToKeptResult();
         _imageHandler->processingFilters();
     }];
 
+    _restoreSliderPending = NO;
+    [_restoreSlider setValue:0 animated:NO];
     [self renderImage];
     [self showToast:@"Restored to original"];
 }
@@ -413,6 +428,8 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 
 - (void)undoBtnClicked:(id)sender {
     if (_deformWrapper == nil) return;
+    [self restoreSliderEnded:_restoreSlider];
+    [_restoreSlider setValue:0 animated:NO];
 
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
@@ -431,6 +448,8 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 
 - (void)redoBtnClicked:(id)sender {
     if (_deformWrapper == nil) return;
+    [self restoreSliderEnded:_restoreSlider];
+    [_restoreSlider setValue:0 animated:NO];
 
     [_sharedContext syncProcessingQueue:^{
         [_sharedContext makeCurrent];
@@ -472,6 +491,7 @@ typedef NS_ENUM(NSInteger, DeformMode) {
 }
 
 - (void)showMeshBtnClicked:(id)sender {
+    if (_deformWrapper == nil || _imageHandler == nullptr) return;
     _showMesh = !_showMesh;
 
     [_sharedContext syncProcessingQueue:^{

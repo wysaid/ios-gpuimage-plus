@@ -123,7 +123,7 @@
 
 /**
  * Push the current deform step to the undo stack
- * @return YES if push was successful, NO if the steps count meets the max step limit
+ * @return YES on success (oldest snapshots are evicted at capacity); NO if undo storage is disabled or the filter is unavailable
  */
 - (BOOL)pushDeformStep;
 

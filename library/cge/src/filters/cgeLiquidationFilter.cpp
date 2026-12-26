@@ -8,6 +8,7 @@
 
 #include "cgeLiquidationFilter.h"
 #include "cgeMat.h"
+#include <algorithm>
 
 static CGEConstString s_vshDeform = CGE_SHADER_STRING
 (
@@ -135,6 +136,7 @@ namespace CGE
 		if(m_mesh.size() != m_meshSize.width * m_meshSize.height || m_mesh.empty())
 		{
 			CGE_LOG_ERROR("Invalid Mesh!\n");
+			return;
 		}
 
 		const float widthStep = 1.0f / (m_meshSize.width - 1.0f);
@@ -153,6 +155,9 @@ namespace CGE
 		}
 
 		m_vecMeshes.clear();
+		m_currentMeshIndex = 0;
+		m_restoreBaseline.clear();
+		m_doingRestore = false;
 
 		updateBuffers();
 	}
@@ -165,13 +170,17 @@ namespace CGE
 			return ;
 		}
 
-		if(!m_doingRestore && !pushMesh())
+		if(!m_doingRestore)
 		{
-			CGE_LOG_ERROR("DeformProcessor::restoreMeshWithIntensity failed!\n");
-			return ;
+			// Save the starting mesh for continuous slider updates independently of undo capacity.
+			if(m_undoSteps > 0 && (m_vecMeshes.empty() ||
+				!std::equal(m_mesh.begin(), m_mesh.end(), m_vecMeshes[m_currentMeshIndex].begin(),
+					[](const Vec2f& a, const Vec2f& b) { return a[0] == b[0] && a[1] == b[1]; })))
+				pushMesh();
+			m_restoreBaseline = m_mesh;
 		}
 
-		const std::vector<Vec2f>& v2Mesh = m_vecMeshes[m_currentMeshIndex];
+		const std::vector<Vec2f>& v2Mesh = m_restoreBaseline;
 
 		const float widthStep = 1.0f / (m_meshSize.width - 1.0f);
 		const float heightStep = 1.0f / (m_meshSize.height - 1.0f);
@@ -551,12 +560,21 @@ namespace CGE
 	void CGELiquidationFilter::setUndoSteps(unsigned n)
 	{
 		m_undoSteps = n;
+		m_restoreBaseline.clear();
+		m_doingRestore = false;
 		if(n == 0)
-			m_vecMeshes.clear();
-		else if(m_currentMeshIndex > n)
 		{
-			m_currentMeshIndex = n;
-			m_vecMeshes.erase(m_vecMeshes.begin() + m_currentMeshIndex, m_vecMeshes.end());
+			m_vecMeshes.clear();
+			m_currentMeshIndex = 0;
+		}
+		else if(m_vecMeshes.size() > n)
+		{
+			// Keep a bounded history window containing the selected mesh.
+			const size_t first = m_currentMeshIndex < n ? 0 : m_currentMeshIndex - n + 1;
+			const size_t last = std::min(m_vecMeshes.size(), first + n);
+			m_vecMeshes.erase(m_vecMeshes.begin() + last, m_vecMeshes.end());
+			m_vecMeshes.erase(m_vecMeshes.begin(), m_vecMeshes.begin() + first);
+			m_currentMeshIndex -= (unsigned)first;
 		}
 	}
 
@@ -579,6 +597,7 @@ namespace CGE
 		m_mesh = m_vecMeshes[m_currentMeshIndex];
 
 		updateBuffers();
+		m_restoreBaseline.clear();
 		m_doingRestore = false;
 		return true;
 	}
@@ -592,6 +611,8 @@ namespace CGE
 		m_mesh = m_vecMeshes[m_currentMeshIndex];
 
 		updateBuffers();
+		m_restoreBaseline.clear();
+		m_doingRestore = false;
 		return true;
 	}
 
