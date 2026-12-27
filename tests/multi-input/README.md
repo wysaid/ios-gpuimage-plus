@@ -33,12 +33,14 @@ To run, explicitly provide a disposable, already booted iOS simulator ID:
 
     SMOKE_SIM_UDID=<disposable-UDID> ./tests/multi-input/build-smoke.sh /path/to/cge.framework /tmp/cge-multi-input
 
-The executable uses real GLES 2, two independent synthetic input textures
-and a source texture; every output pixel is compared against known RGBA
-values before/after an input swap. It also checks invalid counts, null/zero
+The executable uses the ordinary CGESharedGLContext GLES 2 path, verifies
+GL_VERSION, and uses two independent synthetic input textures and a source
+texture. It compares every output pixel against known RGBA values before and
+after an input swap, including an asymmetric 2x2 pattern that detects vertical
+and horizontal mirroring. It also checks invalid counts, null/zero
 inputs, preservation of the previous valid inputs, destination feedback
 prevention, deleted texture fallback, transfer-once and borrowed texture
-lifetime. The runner does not access camera, Photos or user data, and removes
+lifetime through both the C++ and Objective-C ownership paths. The runner does not access camera, Photos or user data, and removes
 only the fixture app. It does not configure or boot a simulator.
 
 Simulator success is not proof of physical-device GPU or older runtime support.

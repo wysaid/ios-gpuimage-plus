@@ -8,6 +8,7 @@
 
 using namespace CGE;
 using Pixel = std::array<GLubyte, 4>;
+using Grid = std::array<Pixel, 4>;
 static const char* shader =
     "precision mediump float; varying vec2 textureCoordinate;"
     "uniform sampler2D inputImageTexture; uniform sampler2D inputTexture0;"
@@ -17,7 +18,7 @@ static const char* shader =
     "vec4 b=texture2D(inputTexture1,textureCoordinate);"
     "gl_FragColor=vec4(s.r,a.g,b.b,b.a);}";
 
-static GLuint texture(Pixel pixel)
+static GLuint textureGrid(const Grid& pixels)
 {
     GLuint name = 0;
     glGenTextures(1, &name);
@@ -26,9 +27,12 @@ static GLuint texture(Pixel pixel)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    std::array<Pixel, 4> pixels = {pixel, pixel, pixel, pixel};
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 2, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
     return name;
+}
+static GLuint texture(Pixel pixel)
+{
+    return textureGrid({pixel, pixel, pixel, pixel});
 }
 static bool equal(Pixel actual, Pixel expected)
 {
@@ -49,11 +53,71 @@ static bool render(CGEImageHandler& handler, Pixel expected)
     return glGetError() == GL_NO_ERROR;
 }
 
+static bool renderGrid(CGEImageHandler& handler, const Grid& source,
+                       const Grid& a, const Grid& b)
+{
+    if (!handler.updateData(source.data(), 2, 2, CGE_FORMAT_RGBA_INT8)) return false;
+    handler.processingFilters();
+    Grid actual{};
+    if (!handler.getOutputBufferData(actual.data(), CGE_FORMAT_RGBA_INT8)) return false;
+    bool match = true;
+    for (size_t i = 0; i < source.size(); ++i)
+    {
+        Pixel expected = {source[i][0], a[i][1], b[i][2], b[i][3]};
+        if (!equal(actual[i], expected))
+        {
+            std::fprintf(stderr, "pixel %zu: actual %u,%u,%u,%u expected %u,%u,%u,%u\n", i,
+                         actual[i][0], actual[i][1], actual[i][2], actual[i][3],
+                         expected[0], expected[1], expected[2], expected[3]);
+            match = false;
+        }
+    }
+    return match && glGetError() == GL_NO_ERROR;
+}
+
+static NSDictionary* spatialSmoke()
+{
+    // Raw glTexImage2D/glReadPixels share bottom-row-first ordering.
+    // Every corner differs; both swaps and vertical/horizontal mirroring fail.
+    const Grid source = {{{12, 1, 2, 255}, {42, 3, 4, 255},
+                          {82, 5, 6, 255}, {112, 7, 8, 255}}};
+    const Grid a = {{{1, 19, 31, 63}, {2, 59, 71, 99},
+                     {3, 119, 131, 159}, {4, 179, 191, 219}}};
+    const Grid b = {{{5, 29, 39, 73}, {6, 69, 79, 109},
+                     {7, 129, 139, 169}, {8, 189, 199, 229}}};
+    GLuint names[] = {textureGrid(a), textureGrid(b)};
+    bool first = false, second = false, retained = false;
+    {
+        CGEImageHandler handler;
+        if (handler.initWithRawBufferData(source.data(), 2, 2, CGE_FORMAT_RGBA_INT8, false))
+        {
+            CGEMultiInputFilter* filter = CGEMultiInputFilter::create(nullptr, shader, names, 2);
+            if (filter)
+            {
+                handler.addImageFilter(filter);
+                first = renderGrid(handler, source, a, b);
+                GLuint swapped[] = {names[1], names[0]};
+                second = filter->updateInputTextures(swapped, 2) &&
+                         renderGrid(handler, source, b, a);
+                handler.clearImageFilters();
+                retained = glIsTexture(names[0]) && glIsTexture(names[1]);
+            }
+        }
+    }
+    glDeleteTextures(2, names);
+    return @{@"orientation": @(first), @"orientationSwap": @(second),
+             @"orientationBorrowed": @(retained)};
+}
+
 static NSDictionary* smoke()
 {
-    EAGLContext* context = [[EAGLContext alloc] initWithAPI:kEAGLRenderingAPIOpenGLES2];
-    if (!context || ![EAGLContext setCurrentContext:context])
+    [CGESharedGLContext useGlobalGLContext];
+    EAGLContext* context = [EAGLContext currentContext];
+    if (!context || context.API != kEAGLRenderingAPIOpenGLES2)
         return @{@"context": @NO};
+    const GLubyte* version = glGetString(GL_VERSION);
+    if (!version) return @{@"context": @NO};
+    NSString* glVersion = [NSString stringWithUTF8String:reinterpret_cast<const char*>(version)];
     if (!cgeInitialize(2, 2, CGEGlobalConfig::CGE_INIT_LEAST))
         return @{@"context": @YES, @"initialized": @NO};
 
@@ -115,9 +179,13 @@ static NSDictionary* smoke()
     }
     glDeleteTextures(1, &inputs[0]);
     if (glIsTexture(inputs[1])) glDeleteTextures(1, &inputs[1]);
+    NSDictionary* spatial = spatialSmoke();
     cgeCleanup();
-    [EAGLContext setCurrentContext:nil];
-    return @{@"context": @YES, @"created": @(created), @"initial": @(initial),
+    [CGESharedGLContext clearGlobalGLContext];
+    return @{@"context": @YES, @"glVersion": glVersion, @"created": @(created),
+             @"orientation": spatial[@"orientation"],
+             @"orientationSwap": spatial[@"orientationSwap"],
+             @"orientationBorrowed": spatial[@"orientationBorrowed"], @"initial": @(initial),
              @"updated": @(updated), @"invalid": @(invalid), @"preserved": @(preserved),
              @"feedback": @(feedback), @"passthrough": @(passedThrough),
              @"transfer": @(transfer), @"borrowed": @(borrowed), @"invalidated": @(invalidated)};

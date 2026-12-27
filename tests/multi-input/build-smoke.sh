@@ -52,7 +52,9 @@ python3 - "$OUT/result.json" <<'PY'
 import json,sys
 r=json.load(open(sys.argv[1]))
 for key in ('context','created','initial','updated','invalid','preserved','feedback',
-            'passthrough','transfer','borrowed','invalidated'):
+            'passthrough','transfer','borrowed','invalidated',
+            'orientation','orientationSwap','orientationBorrowed'):
     assert r.get(key) is True,(key,r)
-print("Multi-input pixel and ownership smoke passed:", r)
+assert isinstance(r.get('glVersion'),str) and r['glVersion'].startswith('OpenGL ES 2.'),r
+print("Multi-input pixel and ownership smoke passed on the default shared GLES2 context:", r)
 PY
