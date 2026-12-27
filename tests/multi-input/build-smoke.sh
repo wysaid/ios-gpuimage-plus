@@ -48,13 +48,4 @@ for i in {1..20}; do
     sleep 1
 done
 cp "$DATA/Documents/multi-input-smoke.json" "$OUT/result.json"
-python3 - "$OUT/result.json" <<'PY'
-import json,sys
-r=json.load(open(sys.argv[1]))
-for key in ('context','created','initial','updated','invalid','preserved','feedback',
-            'passthrough','transfer','borrowed','invalidated',
-            'orientation','orientationSwap','orientationBorrowed'):
-    assert r.get(key) is True,(key,r)
-assert isinstance(r.get('glVersion'),str) and r['glVersion'].startswith('OpenGL ES 2.'),r
-print("Multi-input pixel and ownership smoke passed on the default shared GLES2 context:", r)
-PY
+python3 "$HERE/validate-result.py" "$OUT/result.json"

@@ -40,9 +40,8 @@ static bool equal(Pixel actual, Pixel expected)
         if (std::abs(int(actual[i]) - int(expected[i])) > 2) return false;
     return true;
 }
-static bool render(CGEImageHandler& handler, Pixel expected)
+static bool render(CGEImageHandler& handler, Pixel source, Pixel expected)
 {
-    const Pixel source = {40, 80, 120, 255};
     std::array<Pixel, 4> pixels = {source, source, source, source};
     if (!handler.updateData(pixels.data(), 2, 2, CGE_FORMAT_RGBA_INT8)) return false;
     handler.processingFilters();
@@ -109,6 +108,56 @@ static NSDictionary* spatialSmoke()
              @"orientationBorrowed": @(retained)};
 }
 
+static NSDictionary* uniformSmoke()
+{
+    static const char* gainShader =
+        "precision mediump float; varying vec2 textureCoordinate;"
+        "uniform sampler2D inputImageTexture; uniform sampler2D inputTexture0;"
+        "uniform sampler2D inputTexture1; uniform float gain;"
+        "void main(){vec4 s=texture2D(inputImageTexture,textureCoordinate);"
+        "vec4 a=texture2D(inputTexture0,textureCoordinate);"
+        "vec4 b=texture2D(inputTexture1,textureCoordinate);"
+        "gl_FragColor=vec4(vec3(s.r,a.g,b.b)*gain,b.a);}";
+    const Pixel source = {40, 80, 120, 255};
+    const Grid pixels = {source, source, source, source};
+    GLuint names[] = {texture({100, 80, 60, 255}), texture({200, 150, 100, 128})};
+    GLuint decoy = texture({222, 224, 226, 228});
+    bool initial = false, updated = false, reserved = false;
+    {
+        CGEImageHandler handler;
+        if (handler.initWithRawBufferData(pixels.data(), 2, 2, CGE_FORMAT_RGBA_INT8, false))
+        {
+            CGEMultiInputFilter* filter = CGEMultiInputFilter::create(nullptr, gainShader, names, 2);
+            if (filter)
+            {
+                handler.addImageFilter(filter);
+                auto* params = new UniformParameters();
+                params->pushf("gain", 1.0f);
+                filter->setAdditionalUniformParameter(params); // filter owns params
+                initial = render(handler, source, {40, 80, 100, 128});
+
+                params->getDataPointerByName("gain")->setValuesf(0.5f);
+                updated = render(handler, {120, 20, 40, 255}, {60, 40, 50, 128});
+
+                // The legacy sampler helper starts at GL_TEXTURE2. Even if
+                // it tries assigning reserved sampler names, this filter's
+                // own source/auxiliary bindings take precedence.
+                params->pushSampler2D("inputImageTexture", &decoy, 0);
+                params->pushSampler2D("inputTexture1", &decoy, 0);
+                reserved = render(handler, {160, 30, 10, 255}, {80, 40, 50, 128});
+                GLint activeTexture = 0;
+                glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
+                reserved = reserved && activeTexture == GL_TEXTURE0 && glGetError() == GL_NO_ERROR;
+                handler.clearImageFilters();
+            }
+        }
+    }
+    glDeleteTextures(2, names);
+    glDeleteTextures(1, &decoy);
+    return @{@"uniformGain": @(initial), @"uniformGainUpdate": @(updated),
+             @"reservedSamplerUnits": @(reserved)};
+}
+
 static NSDictionary* smoke()
 {
     [CGESharedGLContext useGlobalGLContext];
@@ -143,10 +192,10 @@ static NSDictionary* smoke()
             if (address != nullptr)
             {
                 handler.addImageFilter(static_cast<CGEImageFilterInterfaceAbstract*>(address));
-                initial = render(handler, {40, 20, 30, 128});
+                initial = render(handler, source, {40, 20, 30, 128});
                 GLuint swapped[] = {inputs[1], inputs[0]};
                 updated = [wrapper updateInputTextures:swapped count:2] &&
-                    render(handler, {40, 150, 60, 255});
+                    render(handler, source, {40, 150, 60, 255});
                 GLuint bad[] = {0, inputs[1]};
                 GLint units = 0;
                 glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS, &units);
@@ -159,15 +208,18 @@ static NSDictionary* smoke()
                         inputTextures:inputs count:1] == nil &&
                     [CGEMultiInputFilterWrapper createWithVertexShader:nullptr fragmentShader:shader
                         inputTextures:inputs count:static_cast<NSUInteger>(units)] == nil;
-                preserved = render(handler, {40, 150, 60, 255});
+                preserved = render(handler, source, {40, 150, 60, 255});
                 // processingFilters swaps buffer and target; after the swap this
                 // extra sampler aliases the destination, so copy source instead.
                 GLuint alias[] = {handler.getBufferTextureID(), inputs[0]};
                 feedback = [wrapper updateInputTextures:alias count:2] &&
-                    render(handler, source);
+                    render(handler, source, source);
                 [wrapper updateInputTextures:swapped count:2];
                 glDeleteTextures(1, &inputs[1]);
-                passedThrough = render(handler, source);
+                // A different source proves that fallback actually draws rather than
+                // leaving the previous feedback-copy pixels in the destination.
+                const Pixel deletedSource = {120, 24, 180, 220};
+                passedThrough = render(handler, deletedSource, deletedSource);
                 [wrapper invalidate]; // before the handler destroys its filter
                 invalidated = wrapper.nativeAddress == nullptr &&
                               ![wrapper updateInputTextures:inputs count:2];
@@ -180,9 +232,13 @@ static NSDictionary* smoke()
     glDeleteTextures(1, &inputs[0]);
     if (glIsTexture(inputs[1])) glDeleteTextures(1, &inputs[1]);
     NSDictionary* spatial = spatialSmoke();
+    NSDictionary* uniforms = uniformSmoke();
     cgeCleanup();
     [CGESharedGLContext clearGlobalGLContext];
     return @{@"context": @YES, @"glVersion": glVersion, @"created": @(created),
+             @"uniformGain": uniforms[@"uniformGain"],
+             @"uniformGainUpdate": uniforms[@"uniformGainUpdate"],
+             @"reservedSamplerUnits": uniforms[@"reservedSamplerUnits"],
              @"orientation": spatial[@"orientation"],
              @"orientationSwap": spatial[@"orientationSwap"],
              @"orientationBorrowed": spatial[@"orientationBorrowed"], @"initial": @(initial),

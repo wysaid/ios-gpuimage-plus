@@ -107,6 +107,9 @@ void CGEMultiInputFilter::render2Texture(CGEImageHandlerInterface* handler,
     }
     handler->setAsTarget();
     m_program.bind();
+    // Apply inherited uniforms first; this filter controls sampler units 0..N.
+    if (m_uniformParam != nullptr)
+        m_uniformParam->assignUniforms(handler, m_program.programID());
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
     glActiveTexture(GL_TEXTURE0);
