@@ -257,20 +257,38 @@ static NSDictionary* smoke()
              @"transfer": @(transfer), @"borrowed": @(borrowed), @"invalidated": @(invalidated)};
 }
 
-@interface SmokeAppDelegate : UIResponder <UIApplicationDelegate>
+@interface SmokeSceneDelegate : UIResponder <UIWindowSceneDelegate>
 @property(nonatomic, strong) UIWindow* window;
 @end
-@implementation SmokeAppDelegate
-- (BOOL)application:(UIApplication*)app didFinishLaunchingWithOptions:(NSDictionary*)options
+@implementation SmokeSceneDelegate
+- (void)scene:(UIScene*)scene willConnectToSession:(UISceneSession*)session options:(UISceneConnectionOptions*)options
 {
-    NSDictionary* result = smoke();
-    NSString* documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
-    NSData* data = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingPrettyPrinted error:nil];
-    [data writeToFile:[documents stringByAppendingPathComponent:@"multi-input-smoke.json"] atomically:YES];
-    self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene*)scene];
     self.window.rootViewController = [[UIViewController alloc] init];
     [self.window makeKeyAndVisible];
-    return YES;
+}
+- (void)sceneDidBecomeActive:(UIScene*)scene
+{
+    static BOOL ran = NO;
+    if (ran) return;
+    ran = YES;
+    NSDictionary* result = smoke();
+    NSString* documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+    NSError* error = nil;
+    NSData* data = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingPrettyPrinted error:&error];
+    BOOL written = [data writeToFile:[documents stringByAppendingPathComponent:@"multi-input-smoke.json"] options:NSDataWritingAtomic error:&error];
+    if (!written) NSLog(@"Smoke result write failed: %@", error);
+}
+@end
+
+@interface SmokeAppDelegate : UIResponder <UIApplicationDelegate>
+@end
+@implementation SmokeAppDelegate
+- (UISceneConfiguration*)application:(UIApplication*)application configurationForConnectingSceneSession:(UISceneSession*)session options:(UISceneConnectionOptions*)options
+{
+    UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:@"Smoke" sessionRole:session.role];
+    config.delegateClass = SmokeSceneDelegate.class;
+    return config;
 }
 @end
 
