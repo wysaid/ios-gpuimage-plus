@@ -60,6 +60,7 @@ FOUNDATION_EXPORT const unsigned char cgeVersionString[];
 #import <cge/cgeVideoPlayerViewHandler.h>
 #import <cge/cgeVideoWriter.h>
 #import <cge/cgeDeformFilterWrapper.h>
+#import <cge/cgeMultiInputFilterWrapper.h>
 
 #ifdef __cplusplus
 
@@ -71,6 +72,7 @@ FOUNDATION_EXPORT const unsigned char cgeVersionString[];
 #import <cge/cgeFilters.h>
 #import <cge/cgeGLFunctions.h>
 #import <cge/cgeImageFilter.h>
+#import <cge/cgeMultiInputFilter.h>
 #import <cge/cgeImageHandler.h>
 #import <cge/cgeMat.h>
 #import <cge/cgeScene.h>

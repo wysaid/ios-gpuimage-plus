@@ -20,6 +20,7 @@
 		D3107A241BFC9D43003D8060 /* cgeDynamicWaveFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D3107A221BFC9D43003D8060 /* cgeDynamicWaveFilter.cpp */; };
 		D34CD3941BD4EB0500154CEE /* cgeCameraFrameRecorder.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */; };
 		902C0A96492C4A6590192A1C /* cgeDeformFilterWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */; };
+		35459CF42CD4464DB309B1A8 /* cgeMultiInputFilterWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = AF49615D2B1B42C9962E74A0 /* cgeMultiInputFilterWrapper.mm */; };
 		D34CD3951BD4EB0500154CEE /* cgeFrameRenderer.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD33C1BD4EB0500154CEE /* cgeFrameRenderer.mm */; };
 		D34CD3971BD4EB0500154CEE /* cgeImageHandlerIOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3401BD4EB0500154CEE /* cgeImageHandlerIOS.mm */; };
 		D34CD3981BD4EB0500154CEE /* cgeProcessingContext.m in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3421BD4EB0500154CEE /* cgeProcessingContext.m */; };
@@ -59,6 +60,7 @@
 		D34CD3C01BD4EB0500154CEE /* cgeHueAdjust.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3771BD4EB0500154CEE /* cgeHueAdjust.cpp */; };
 		D34CD3C11BD4EB0500154CEE /* cgeLerpblurFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD3781BD4EB0500154CEE /* cgeLerpblurFilter.cpp */; };
 		D34CD3C31BD4EB0500154CEE /* cgeLiquidationFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD37A1BD4EB0500154CEE /* cgeLiquidationFilter.cpp */; };
+		29EF9695B4C4480ABBFFA405 /* cgeMultiInputFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5240184F1A4A4D1B9DBEE9CB /* cgeMultiInputFilter.cpp */; };
 		D34CD3C51BD4EB0500154CEE /* cgeMaxValueFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD37C1BD4EB0500154CEE /* cgeMaxValueFilter.cpp */; };
 		D34CD3C61BD4EB0500154CEE /* cgeMinValueFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD37D1BD4EB0500154CEE /* cgeMinValueFilter.cpp */; };
 		D34CD3C71BD4EB0500154CEE /* cgeMonochromeAdjust.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D34CD37E1BD4EB0500154CEE /* cgeMonochromeAdjust.cpp */; };
@@ -160,6 +162,7 @@
 		D34CD31B1BD4EB0500154CEE /* cgeHueAdjust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeHueAdjust.h; path = include/filters/cgeHueAdjust.h; sourceTree = "<group>"; };
 		D34CD31C1BD4EB0500154CEE /* cgeLerpblurFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeLerpblurFilter.h; path = include/filters/cgeLerpblurFilter.h; sourceTree = "<group>"; };
 		D34CD31E1BD4EB0500154CEE /* cgeLiquidationFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeLiquidationFilter.h; path = include/filters/cgeLiquidationFilter.h; sourceTree = "<group>"; };
+		B6CB63CD4FAC4899AB074826 /* cgeMultiInputFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeMultiInputFilter.h; path = include/filters/cgeMultiInputFilter.h; sourceTree = "<group>"; };
 		D34CD3201BD4EB0500154CEE /* cgeMaxValueFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeMaxValueFilter.h; path = include/filters/cgeMaxValueFilter.h; sourceTree = "<group>"; };
 		D34CD3211BD4EB0500154CEE /* cgeMinValueFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeMinValueFilter.h; path = include/filters/cgeMinValueFilter.h; sourceTree = "<group>"; };
 		D34CD3221BD4EB0500154CEE /* cgeMonochromeAdjust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeMonochromeAdjust.h; path = include/filters/cgeMonochromeAdjust.h; sourceTree = "<group>"; };
@@ -179,8 +182,10 @@
 		D34CD3351BD4EB0500154CEE /* cgeWhiteBalanceAdjust.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cgeWhiteBalanceAdjust.h; path = include/filters/cgeWhiteBalanceAdjust.h; sourceTree = "<group>"; };
 		D34CD3391BD4EB0500154CEE /* cgeCameraFrameRecorder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeCameraFrameRecorder.h; sourceTree = "<group>"; };
 		A75EAB20FB83472291A85EBB /* cgeDeformFilterWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeDeformFilterWrapper.h; sourceTree = "<group>"; };
+		E1F3EFEA3F204606B4278BE2 /* cgeMultiInputFilterWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeMultiInputFilterWrapper.h; sourceTree = "<group>"; };
 		D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeCameraFrameRecorder.mm; sourceTree = "<group>"; };
 		2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeDeformFilterWrapper.mm; sourceTree = "<group>"; };
+		AF49615D2B1B42C9962E74A0 /* cgeMultiInputFilterWrapper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeMultiInputFilterWrapper.mm; sourceTree = "<group>"; };
 		D34CD33B1BD4EB0500154CEE /* cgeFrameRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeFrameRenderer.h; sourceTree = "<group>"; };
 		D34CD33C1BD4EB0500154CEE /* cgeFrameRenderer.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = cgeFrameRenderer.mm; sourceTree = "<group>"; };
 		D34CD33F1BD4EB0500154CEE /* cgeImageHandlerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cgeImageHandlerIOS.h; sourceTree = "<group>"; };
@@ -232,6 +237,7 @@
 		D34CD3771BD4EB0500154CEE /* cgeHueAdjust.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeHueAdjust.cpp; path = src/filters/cgeHueAdjust.cpp; sourceTree = "<group>"; };
 		D34CD3781BD4EB0500154CEE /* cgeLerpblurFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeLerpblurFilter.cpp; path = src/filters/cgeLerpblurFilter.cpp; sourceTree = "<group>"; };
 		D34CD37A1BD4EB0500154CEE /* cgeLiquidationFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeLiquidationFilter.cpp; path = src/filters/cgeLiquidationFilter.cpp; sourceTree = "<group>"; };
+		5240184F1A4A4D1B9DBEE9CB /* cgeMultiInputFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeMultiInputFilter.cpp; path = src/filters/cgeMultiInputFilter.cpp; sourceTree = "<group>"; };
 		D34CD37C1BD4EB0500154CEE /* cgeMaxValueFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeMaxValueFilter.cpp; path = src/filters/cgeMaxValueFilter.cpp; sourceTree = "<group>"; };
 		D34CD37D1BD4EB0500154CEE /* cgeMinValueFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeMinValueFilter.cpp; path = src/filters/cgeMinValueFilter.cpp; sourceTree = "<group>"; };
 		D34CD37E1BD4EB0500154CEE /* cgeMonochromeAdjust.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cgeMonochromeAdjust.cpp; path = src/filters/cgeMonochromeAdjust.cpp; sourceTree = "<group>"; };
@@ -373,7 +379,9 @@
 				D34CD3781BD4EB0500154CEE /* cgeLerpblurFilter.cpp */,
 				D34CD31C1BD4EB0500154CEE /* cgeLerpblurFilter.h */,
 				D34CD37A1BD4EB0500154CEE /* cgeLiquidationFilter.cpp */,
+				5240184F1A4A4D1B9DBEE9CB /* cgeMultiInputFilter.cpp */,
 				D34CD31E1BD4EB0500154CEE /* cgeLiquidationFilter.h */,
+				B6CB63CD4FAC4899AB074826 /* cgeMultiInputFilter.h */,
 				D34CD37F1BD4EB0500154CEE /* cgeMosaicBlurFilter.cpp */,
 				D34CD3231BD4EB0500154CEE /* cgeMosaicBlurFilter.h */,
 				D34CD3851BD4EB0500154CEE /* cgePolarPixellateFilter.cpp */,
@@ -532,8 +540,10 @@
 				3D88CC911E96483800889D6B /* cgeAnimationParser.mm */,
 				D34CD3391BD4EB0500154CEE /* cgeCameraFrameRecorder.h */,
 				A75EAB20FB83472291A85EBB /* cgeDeformFilterWrapper.h */,
+				E1F3EFEA3F204606B4278BE2 /* cgeMultiInputFilterWrapper.h */,
 				D34CD33A1BD4EB0500154CEE /* cgeCameraFrameRecorder.mm */,
 				2CC02FE8DDBB4B89B1D08978 /* cgeDeformFilterWrapper.mm */,
+				AF49615D2B1B42C9962E74A0 /* cgeMultiInputFilterWrapper.mm */,
 				DB35AE8A1C313CE000ADBD03 /* cgeDynamicImageViewHandler.h */,
 				DB35AE8B1C313CE000ADBD03 /* cgeDynamicImageViewHandler.mm */,
 				D3E961E71C0D94FE00FEB577 /* cgeFrameRecorder.h */,
@@ -644,6 +654,7 @@
 				D34CD3C51BD4EB0500154CEE /* cgeMaxValueFilter.cpp in Sources */,
 				D34CD3A71BD4EB0500154CEE /* cgeImageHandler.cpp in Sources */,
 				D34CD3C31BD4EB0500154CEE /* cgeLiquidationFilter.cpp in Sources */,
+				29EF9695B4C4480ABBFFA405 /* cgeMultiInputFilter.cpp in Sources */,
 				D3E961E91C0D94FE00FEB577 /* cgeFrameRecorder.mm in Sources */,
 				D3107A231BFC9D43003D8060 /* cgeDynamicFilters.cpp in Sources */,
 				DB35AE8C1C313CE000ADBD03 /* cgeDynamicImageViewHandler.mm in Sources */,
@@ -713,6 +724,7 @@
 				3D88CC7C1E96453F00889D6B /* cgeMotionFlowFilter.cpp in Sources */,
 				D34CD3941BD4EB0500154CEE /* cgeCameraFrameRecorder.mm in Sources */,
 				902C0A96492C4A6590192A1C /* cgeDeformFilterWrapper.mm in Sources */,
+				35459CF42CD4464DB309B1A8 /* cgeMultiInputFilterWrapper.mm in Sources */,
 				D34CD3BE1BD4EB0500154CEE /* cgeHalftoneFilter.cpp in Sources */,
 				D34CD3A91BD4EB0500154CEE /* cgeTextureUtils.cpp in Sources */,
 				D34CD3B21BD4EB0500154CEE /* cgeCrosshatchFilter.cpp in Sources */,
