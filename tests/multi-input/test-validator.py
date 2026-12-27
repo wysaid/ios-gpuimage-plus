@@ -13,6 +13,7 @@ VALID = dict.fromkeys((
     "feedback", "passthrough", "transfer", "borrowed", "invalidated",
     "orientation", "orientationSwap", "orientationBorrowed",
     "uniformGain", "uniformGainUpdate", "reservedSamplerUnits",
+    "intVector", "intVectorUpdate",
 ), True)
 VALID["glVersion"] = "OpenGL ES 2.0 QA"
 

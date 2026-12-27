@@ -46,10 +46,12 @@ and horizontal mirroring. It also checks invalid counts, null/zero
 inputs, preservation of the previous valid inputs, destination feedback
 prevention, deleted texture fallback, transfer-once and borrowed texture
 lifetime through both the C++ and Objective-C ownership paths. Additional
-checks use two nonzero scalar gain values and deliberately conflicting sampler
-assignments to verify inherited uniforms and reserved bindings. A distinct
+checks use two nonzero scalar gain values, deliberately conflicting sampler
+assignments, and two distinct ivec3 values to verify inherited uniforms and
+reserved bindings. A distinct
 source pixel ensures deleted-texture fallback must actually draw. The runner does not access camera, Photos or user data, and removes
-only the fixture app. It does not configure or boot a simulator.
+only the fixture app. It clears only the fixture's previous result after install
+and refuses to accept a stale result. It does not configure or boot a simulator.
 
 For result-validator regression checks (including Python optimization and
 malformed input), run:

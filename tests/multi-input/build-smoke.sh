@@ -41,11 +41,18 @@ ID="$SMOKE_SIM_UDID"
 BUNDLE=org.wysaid.cge.multi-input-smoke
 xcrun simctl install "$ID" "$APP"
 trap 'xcrun simctl terminate "$ID" "$BUNDLE" >/dev/null 2>&1 || true; xcrun simctl uninstall "$ID" "$BUNDLE" >/dev/null 2>&1 || true' EXIT
-xcrun simctl launch "$ID" "$BUNDLE"
 DATA="$(xcrun simctl get_app_container "$ID" "$BUNDLE" data)"
+RESULT="$DATA/Documents/multi-input-smoke.json"
+# Reinstallation can preserve a previous run's data container.
+rm -f -- "$RESULT"
+xcrun simctl launch "$ID" "$BUNDLE"
 for i in {1..20}; do
-    [[ -f "$DATA/Documents/multi-input-smoke.json" ]] && break
+    [[ -f "$RESULT" ]] && break
     sleep 1
 done
-cp "$DATA/Documents/multi-input-smoke.json" "$OUT/result.json"
+if [[ ! -f "$RESULT" ]]; then
+    echo "Smoke app did not produce a fresh result" >&2
+    exit 1
+fi
+cp "$RESULT" "$OUT/result.json"
 python3 "$HERE/validate-result.py" "$OUT/result.json"

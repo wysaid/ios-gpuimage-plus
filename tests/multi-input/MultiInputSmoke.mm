@@ -113,16 +113,17 @@ static NSDictionary* uniformSmoke()
     static const char* gainShader =
         "precision mediump float; varying vec2 textureCoordinate;"
         "uniform sampler2D inputImageTexture; uniform sampler2D inputTexture0;"
-        "uniform sampler2D inputTexture1; uniform float gain;"
+        "uniform sampler2D inputTexture1; uniform float gain; uniform ivec3 offset;"
         "void main(){vec4 s=texture2D(inputImageTexture,textureCoordinate);"
         "vec4 a=texture2D(inputTexture0,textureCoordinate);"
         "vec4 b=texture2D(inputTexture1,textureCoordinate);"
-        "gl_FragColor=vec4(vec3(s.r,a.g,b.b)*gain,b.a);}";
+        "gl_FragColor=vec4(vec3(s.r,a.g,b.b)*gain+vec3(offset)/255.0,b.a);}";
     const Pixel source = {40, 80, 120, 255};
     const Grid pixels = {source, source, source, source};
     GLuint names[] = {texture({100, 80, 60, 255}), texture({200, 150, 100, 128})};
     GLuint decoy = texture({222, 224, 226, 228});
-    bool initial = false, updated = false, reserved = false;
+    bool initial = false, updated = false, reserved = false,
+         intVector = false, intVectorUpdate = false;
     {
         CGEImageHandler handler;
         if (handler.initWithRawBufferData(pixels.data(), 2, 2, CGE_FORMAT_RGBA_INT8, false))
@@ -148,6 +149,12 @@ static NSDictionary* uniformSmoke()
                 GLint activeTexture = 0;
                 glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
                 reserved = reserved && activeTexture == GL_TEXTURE0 && glGetError() == GL_NO_ERROR;
+
+                // The third integer component must not read the unused fourth slot.
+                params->pushi("offset", 10, 20, 30);
+                intVector = render(handler, source, {30, 60, 80, 128});
+                params->getDataPointerByName("offset")->setValuesi(30, 10, 5);
+                intVectorUpdate = render(handler, {120, 20, 40, 255}, {90, 50, 55, 128});
                 handler.clearImageFilters();
             }
         }
@@ -155,7 +162,8 @@ static NSDictionary* uniformSmoke()
     glDeleteTextures(2, names);
     glDeleteTextures(1, &decoy);
     return @{@"uniformGain": @(initial), @"uniformGainUpdate": @(updated),
-             @"reservedSamplerUnits": @(reserved)};
+             @"reservedSamplerUnits": @(reserved), @"intVector": @(intVector),
+             @"intVectorUpdate": @(intVectorUpdate)};
 }
 
 static NSDictionary* smoke()
@@ -239,6 +247,8 @@ static NSDictionary* smoke()
              @"uniformGain": uniforms[@"uniformGain"],
              @"uniformGainUpdate": uniforms[@"uniformGainUpdate"],
              @"reservedSamplerUnits": uniforms[@"reservedSamplerUnits"],
+             @"intVector": uniforms[@"intVector"],
+             @"intVectorUpdate": uniforms[@"intVectorUpdate"],
              @"orientation": spatial[@"orientation"],
              @"orientationSwap": spatial[@"orientationSwap"],
              @"orientationBorrowed": spatial[@"orientationBorrowed"], @"initial": @(initial),

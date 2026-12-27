@@ -7,6 +7,7 @@ CHECKS = (
     "feedback", "passthrough", "transfer", "borrowed", "invalidated",
     "orientation", "orientationSwap", "orientationBorrowed",
     "uniformGain", "uniformGainUpdate", "reservedSamplerUnits",
+    "intVector", "intVectorUpdate",
 )
 
 try:
