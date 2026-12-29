@@ -12,5 +12,16 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Validate synthetic smoke result checks
+        run: python3 tests/multi-input/test-validator.py
       - name: Build source framework and static simulator demo
+        env:
+          BUILD_ROOT: ${{ runner.temp }}/cge-ios-source-build
         run: bash scripts/check-ios-simulator-build.sh
+      - name: Build synthetic multi-input simulator fixture
+        # Compilation only; actual GLES runtime checks require a disposable
+        # simulator with working graphics support.
+        run: |
+          bash tests/multi-input/build-smoke.sh \
+            "$RUNNER_TEMP/cge-ios-source-build/framework/Build/Products/Debug-iphonesimulator/cge.framework" \
+            "$RUNNER_TEMP/cge-multi-input-smoke"
